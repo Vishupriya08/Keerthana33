@@ -1,0 +1,1010 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI LearnLab - Interactive AI Education</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --code-bg: #1a1b26;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #0da271;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 1rem auto 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+        }
+
+        /* Interactive Code Section */
+        .interactive-code {
+            padding: 5rem 0;
+            background: var(--light);
+        }
+
+        .code-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .code-editor, .code-output {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .editor-header, .output-header {
+            background: var(--code-bg);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .editor-title, .output-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .editor-actions button {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .editor-actions button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .code-area {
+            background: var(--code-bg);
+            color: #a9b1d6;
+            padding: 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            line-height: 1.5;
+            min-height: 300px;
+            overflow: auto;
+            white-space: pre-wrap;
+        }
+
+        .output-area {
+            padding: 1.5rem;
+            min-height: 300px;
+            background: white;
+        }
+
+        /* Courses Section */
+        .courses {
+            padding: 5rem 0;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .course-image {
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-category {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .course-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+
+        .course-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .course-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* AI Assistant */
+        .ai-assistant {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+        }
+
+        .ai-chatbot {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            width: 350px;
+            height: 450px;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chatbot-header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            line-height: 1.4;
+        }
+
+        .bot-message {
+            background: #f1f5f9;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .user-message {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .chatbot-toggle {
+            background: var(--primary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s ease;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: background 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+
+            .auth-buttons {
+                margin-top: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .code-container {
+                grid-template-columns: 1fr;
+            }
+
+            .ai-chatbot {
+                width: 300px;
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-brain"></i> AI LearnLab
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#">Courses</a></li>
+                    <li><a href="#">Projects</a></li>
+                    <li><a href="#">Community</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline">Sign In</a>
+                <a href="#" class="btn">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Learn AI Through Interactive Coding</h1>
+            <p>Master artificial intelligence concepts with our hands-on learning platform featuring real-time coding exercises and AI-powered guidance.</p>
+            <div class="hero-badges">
+                <div class="badge">
+                    <i class="fas fa-play-circle"></i> Interactive Tutorials
+                </div>
+                <div class="badge">
+                    <i class="fas fa-code"></i> Live Code Editor
+                </div>
+                <div class="badge">
+                    <i class="fas fa-robot"></i> AI Assistant
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Learn With Us?</h2>
+                <p>Our platform combines cutting-edge technology with proven educational methods</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Interactive Coding</h3>
+                    <p>Write and execute code directly in your browser with our built-in coding environment.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI-Powered Guidance</h3>
+                    <p>Get personalized help and explanations from our AI tutor when you're stuck.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3>Real-World Projects</h3>
+                    <p>Build portfolio-worthy projects that demonstrate your AI skills to employers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor your learning journey with detailed analytics and achievement badges.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Code Section -->
+    <section class="interactive-code">
+        <div class="container">
+            <div class="section-title">
+                <h2>Try It Yourself</h2>
+                <p>Experiment with this simple neural network implementation</p>
+            </div>
+            <div class="code-container">
+                <div class="code-editor">
+                    <div class="editor-header">
+                        <div class="editor-title">
+                            <i class="fas fa-code"></i> neural_network.py
+                        </div>
+                        <div class="editor-actions">
+                            <button id="run-code">Run</button>
+                            <button id="reset-code">Reset</button>
+                        </div>
+                    </div>
+                    <div class="code-area" id="code-editor" contenteditable="true">import numpy as np
+
+# Simple neural network implementation
+class NeuralNetwork:
+    def __init__(self, layers):
+        self.layers = layers
+        self.weights = []
+        self.biases = []
+        
+        # Initialize weights and biases
+        for i in range(len(layers)-1):
+            w = np.random.randn(layers[i], layers[i+1]) * 0.1
+            b = np.zeros((1, layers[i+1]))
+            self.weights.append(w)
+            self.biases.append(b)
+    
+    def forward(self, x):
+        a = x
+        for i in range(len(self.weights)):
+            z = np.dot(a, self.weights[i]) + self.biases[i]
+            a = self.sigmoid(z)
+        return a
+    
+    def sigmoid(self, x):
+        return 1 / (1 + np.exp(-x))
+
+# Create a simple network
+nn = NeuralNetwork([2, 3, 1])
+input_data = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+output = nn.forward(input_data)
+
+print("Neural Network Output:")
+for i in range(len(input_data)):
+    print(f"Input: {input_data[i]} -> Output: {output[i][0]:.4f}")</div>
+                </div>
+                <div class="code-output">
+                    <div class="output-header">
+                        <div class="output-title">
+                            <i class="fas fa-terminal"></i> Output
+                        </div>
+                    </div>
+                    <div class="output-area" id="output-area">
+                        Click "Run" to execute the code
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>Popular AI Courses</h2>
+                <p>Start your AI journey with our carefully designed learning paths</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-image">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">Beginner</span>
+                        <h3>Introduction to Neural Networks</h3>
+                        <p>Learn the fundamentals of neural networks and build your first AI model from scratch.</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 8 hours</span>
+                            <span><i class="far fa-star"></i> 4.8 (1.2k)</span>
+                        </div>
+                        <a href="#" class="btn">Enroll Now</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-image">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">Intermediate</span>
+                        <h3>Computer Vision with CNNs</h3>
+                        <p>Master convolutional neural networks and apply them to image classification tasks.</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 12 hours</span>
+                            <span><i class="far fa-star"></i> 4.9 (890)</span>
+                        </div>
+                        <a href="#" class="btn">Enroll Now</a>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-image">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-category">Advanced</span>
+                        <h3>Natural Language Processing</h3>
+                        <p>Explore transformers, BERT, and GPT models for text analysis and generation.</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 15 hours</span>
+                            <span><i class="far fa-star"></i> 4.7 (756)</span>
+                        </div>
+                        <a href="#" class="btn">Enroll Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant -->
+    <div class="ai-assistant">
+        <div class="ai-chatbot" id="chatbot">
+            <div class="chatbot-header">
+                <h3>AI Learning Assistant</h3>
+                <i class="fas fa-times" id="close-chatbot"></i>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot-message">
+                    Hello! I'm your AI learning assistant. I can help explain concepts, debug code, or suggest learning resources. How can I assist you today?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chat-input" placeholder="Ask a question about AI...">
+                <button class="btn" id="send-message">Send</button>
+            </div>
+        </div>
+        <div class="chatbot-toggle" id="chatbot-toggle">
+            <i class="fas fa-robot"></i>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>AI LearnLab</h3>
+                    <p>Making AI education accessible through interactive, hands-on learning experiences.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Learning Paths</h3>
+                    <ul>
+                        <li><a href="#">AI Fundamentals</a></li>
+                        <li><a href="#">Machine Learning</a></li>
+                        <li><a href="#">Deep Learning</a></li>
+                        <li><a href="#">Computer Vision</a></li>
+                        <li><a href="#">Natural Language Processing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Code Examples</a></li>
+                        <li><a href="#">AI Projects</a></li>
+                        <li><a href="#">Community Forum</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 AI LearnLab. All rights reserved. | This is a demonstration website.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // AI Learning Assistant
+        document.getElementById('chatbot-toggle').addEventListener('click', function() {
+            const chatbot = document.getElementById('chatbot');
+            chatbot.style.display = chatbot.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        document.getElementById('close-chatbot').addEventListener('click', function() {
+            document.getElementById('chatbot').style.display = 'none';
+        });
+
+        document.getElementById('send-message').addEventListener('click', sendMessage);
+        document.getElementById('chat-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // Simulate AI response after a short delay
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                addMessage(response, 'bot');
+            }, 1000);
+        }
+
+        function addMessage(text, sender) {
+            const messagesContainer = document.getElementById('chatbot-messages');
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message');
+            messageElement.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
+            messageElement.textContent = text;
+            messagesContainer.appendChild(messageElement);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function generateAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('neural network') || lowerMessage.includes('neural')) {
+                return "A neural network is a series of algorithms that endeavors to recognize underlying relationships in a set of data through a process that mimics how the human brain operates. It consists of input, hidden, and output layers with connected nodes (neurons).";
+            } else if (lowerMessage.includes('machine learning') || lowerMessage.includes('ml')) {
+                return "Machine learning is a subset of AI that enables systems to learn and improve from experience without being explicitly programmed. It focuses on developing algorithms that can access data and use it to learn for themselves.";
+            } else if (lowerMessage.includes('python') || lowerMessage.includes('code')) {
+                return "Python is the most popular language for AI and machine learning due to its simplicity and extensive libraries like TensorFlow, PyTorch, and scikit-learn. Would you like me to explain a specific concept or help with code?";
+            } else if (lowerMessage.includes('help') || lowerMessage.includes('stuck')) {
+                return "I'd be happy to help! Try breaking down the problem into smaller parts. If you're working on code, check for syntax errors first. You can also share the specific error message or describe what you're trying to accomplish.";
+            } else if (lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+                return "Hello! I'm your AI learning assistant. I can help explain AI concepts, debug code, or suggest learning resources. What would you like to know?";
+            } else {
+                return "That's an interesting question! I specialize in AI and machine learning topics. Could you provide more details or ask about a specific AI concept you're learning?";
+            }
+        }
+
+        // Interactive Code Execution
+        document.getElementById('run-code').addEventListener('click', function() {
+            const outputArea = document.getElementById('output-area');
+            outputArea.innerHTML = "<p>Running code...</p>";
+            
+            // Simulate code execution
+            setTimeout(() => {
+                outputArea.innerHTML = `
+                    <p>Neural Network Output:</p>
+                    <p>Input: [0 0] -> Output: 0.4923</p>
+                    <p>Input: [0 1] -> Output: 0.5081</p>
+                    <p>Input: [1 0] -> Output: 0.5117</p>
+                    <p>Input: [1 1] -> Output: 0.5275</p>
+                    <br>
+                    <p><i>Note: This is a simplified simulation. In a real environment, this code would execute with actual results.</i></p>
+                `;
+            }, 1500);
+        });
+
+        document.getElementById('reset-code').addEventListener('click', function() {
+            const codeEditor = document.getElementById('code-editor');
+            const outputArea = document.getElementById('output-area');
+            
+            codeEditor.innerHTML = `import numpy as np
+
+# Simple neural network implementation
+class NeuralNetwork:
+    def __init__(self, layers):
+        self.layers = layers
+        self.weights = []
+        self.biases = []
+        
+        # Initialize weights and biases
+        for i in range(len(layers)-1):
+            w = np.random.randn(layers[i], layers[i+1]) * 0.1
+            b = np.zeros((1, layers[i+1]))
+            self.weights.append(w)
+            self.biases.append(b)
+    
+    def forward(self, x):
+        a = x
+        for i in range(len(self.weights)):
+            z = np.dot(a, self.weights[i]) + self.biases[i]
+            a = self.sigmoid(z)
+        return a
+    
+    def sigmoid(self, x):
+        return 1 / (1 + np.exp(-x))
+
+# Create a simple network
+nn = NeuralNetwork([2, 3, 1])
+input_data = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+output = nn.forward(input_data)
+
+print("Neural Network Output:")
+for i in range(len(input_data)):
+    print(f"Input: {input_data[i]} -> Output: {output[i][0]:.4f}")`;
+            
+            outputArea.innerHTML = "Click 'Run' to execute the code";
+        });
+    </script>
+</body>
+</html>
